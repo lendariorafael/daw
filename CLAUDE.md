@@ -1,0 +1,48 @@
+# CLAUDE.md — Regras do projeto
+
+Este ficheiro é a autoridade do projeto. Lê-o antes de qualquer alteração.
+
+## Identidade do projeto
+
+- DAW profissional para Windows 10/11 x64, proprietária e de código fechado.
+- Destinada a venda comercial e distribuição internacional.
+- **Nome final ainda não definido.** Usar o nome provisório `DAWWorkstation`
+  (namespace, nomes de projeto e de target). Não introduzir outros nomes de produto.
+- Comunicação com o developer em português. Identificadores C++, nomes de ficheiros e
+  convenções técnicas em inglês.
+
+## Stack (proposta, sujeita a confirmação de licenças)
+
+- C++20
+- JUCE (versão a confirmar na documentação oficial antes de fixar)
+- Tracktion Engine (licença a confirmar diretamente com a Tracktion antes de ser integrado)
+- Steinberg VST3 SDK (versão e licença a confirmar)
+- CMake
+- Visual Studio 2022 / MSVC
+
+Não assumir que as licenças de JUCE, Tracktion Engine e VST3 SDK são compatíveis entre si
+ou com distribuição comercial fechada. Antes de adicionar qualquer dependência, verificar
+versão atual, licença e requisitos de distribuição.
+
+## Regras obrigatórias
+
+1. Não substituir a arquitetura sem autorização explícita do developer.
+2. Não criar plugins de áudio nativos nesta fase.
+3. Não simular funcionalidades: tudo o que aparece na interface deve funcionar.
+4. Não criar botões decorativos sem comportamento.
+5. Um plugin existe como uma única instância de processamento. Mixer, Playlist e janela
+   independente são apenas vistas dessa mesma instância. Nunca duplicar instâncias.
+6. Nunca fazer I/O de disco, alocação pesada, bloqueios ou operações de GUI no callback de áudio.
+7. Não alterar módulos estáveis sem necessidade.
+8. Não entregar código sem verificar que compila.
+9. Não avançar de fase sem testar a fase anterior.
+10. Não adicionar dependências sem verificar a sua licença.
+11. Priorizar estabilidade, desempenho e qualidade de áudio.
+12. Não colocar licença MIT no projeto inteiro: o código é proprietário.
+
+## Como trabalhar
+
+- Antes de gerar muito código, apresentar o plano técnico.
+- Fazer commits em marcos estáveis.
+- Manter `Documentation/ROADMAP.md` atualizado com o estado real de cada fase.
+- Manter `LICENSES/THIRD_PARTY_LICENSES.md` atualizado a cada dependência nova.
